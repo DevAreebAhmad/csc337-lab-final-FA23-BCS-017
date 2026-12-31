@@ -1,0 +1,14 @@
+$ npm test
+Test Suites: 2 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        1.092 s
+Ran all test suites.
+
+$ npm run test:e2e
+
+Running 1 test using 1 worker
+
+  ✓  1 e2e/booking.spec.ts:3:1 › student1 logs in, creates an appointment and sees it in the list (482ms)
+
+  1 passed (905ms)

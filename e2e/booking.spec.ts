@@ -5,7 +5,7 @@ test("student1 logs in, creates an appointment and sees it in the list", async (
   await page.getByLabel("Username").fill("student1");
   await page.getByLabel("Password").fill("pass1234");
   await page.getByRole("button", { name: "Login" }).click();
-  await expect(page).toHaveURL(/\/dashboard/);
+  await page.waitForURL((u) => u.pathname === "/dashboard");
 
   const slotId = String(10 + Math.floor(Math.random() * 14));
   await page.getByLabel("Clinic slot ID").fill(slotId);

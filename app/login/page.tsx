@@ -1,10 +1,9 @@
 "use client";
 import { signIn } from "next-auth/react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
 function LoginForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -14,8 +13,8 @@ function LoginForm() {
     e.preventDefault();
     const res = await signIn("credentials", { username, password, redirect: false });
     if (res?.error) return setError("Invalid username or password");
-    router.push(params.get("callbackUrl") ?? "/dashboard");
-    router.refresh();
+    // full navigation so middleware sees the new session cookie (avoids a cached prefetch redirect)
+    window.location.href = params.get("callbackUrl") ?? "/dashboard";
   }
 
   return (
