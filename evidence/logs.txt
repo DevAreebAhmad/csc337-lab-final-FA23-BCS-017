@@ -1,0 +1,8 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-017" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-017
+{"status":"ok","uptime":8.687350205,"timestamp":"2026-12-31T09:08:51.504Z","dependencies":{"api":"up"}}
+
+# server log lines (pino) for this request:
+{"level":30,"time":1798708131495,"service":"campus-booking-web","correlationId":"exam-FA23-BCS-017","path":"/api/health","msg":"health check started"}
+{"level":30,"time":1798708131504,"service":"campus-booking-web","correlationId":"exam-FA23-BCS-017","statusCode":200,"api":"up","msg":"health check finished"}
